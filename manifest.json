@@ -1,0 +1,41 @@
+{
+  "name": "Restime Chat ✨",
+  "short_name": "Restime",
+  "description": "Connect, Share, and Vibe with Restime Chat",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "restime.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "restime.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["social", "communication"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Open Chat",
+      "short_name": "Chat",
+      "description": "Jump directly to chat",
+      "url": "/chat.html",
+      "icons": [
+        {
+          "src": "restime.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

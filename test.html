@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="restime.png" type="image/png">
+  <title>Firebase Connection Test</title>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="css/test.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>🔍 Firebase Connection Diagnostic</h1>
+  <p class="subtitle">This will test your Firebase Firestore setup and tell you exactly what needs to be fixed.</p>
+
+  <div class="test-section">
+    <div class="test-title">Test 1: Firebase SDK Loaded</div>
+    <div id="test1" class="result loading">⏳ Testing...</div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-title">Test 2: Firebase Initialized</div>
+    <div id="test2" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-title">Test 3: Firestore Database Enabled</div>
+    <div id="test3" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-title">Test 4: Can Read Messages</div>
+    <div id="test4" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-title">Test 5: Can Write Messages</div>
+    <div id="test5" class="result"></div>
+  </div>
+
+  <div class="test-section">
+    <div class="test-title">Test 6: Real-time Updates Work</div>
+    <div id="test6" class="result"></div>
+  </div>
+
+  <div id="summary" class="summary-section"></div>
+
+  <div id="fixes" class="fixes-section"></div>
+
+  <button class="run-again-btn" onclick="runTests()">Run Tests Again</button>
+</div>
+
+<script src="firebaseClient.js"></script>
+<script src="js/test.js"></script>
+
+</body>
+</html>

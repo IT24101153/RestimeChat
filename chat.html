@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Restime Chat">
+  <link rel="icon" href="restime.png" type="image/png">
+  <link rel="apple-touch-icon" href="restime.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Restime Chat ✨</title>
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-content">
+      <img src="restime.png" alt="Restime Logo" class="splash-logo">
+      <h1 class="splash-title">✨ Restime Chat ✨</h1>
+      <div class="splash-loader">
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+      </div>
+      <p class="splash-tagline">Connect • Share • Vibe</p>
+    </div>
+  </div>
+
+  <div class="chat-container" role="main">
+  <header class="chat-header" role="banner">
+    <div class="header-left">
+      <div class="app-title" aria-label="Restime Chat Application">
+        ✨ Restime Chat
+        <span id="currentTime" class="current-time" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <div class="welcome-text">
+        Hey, <strong id="usernameDisplay"></strong>! 👋
+        <span id="animalTimer" class="animal-timer" aria-live="polite"></span>
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <button class="wheel-btn" onclick="openAnimalWheel()" title="Spin the Animal Wheel!" aria-label="Spin the Animal Wheel">🎡</button>
+      <div class="connection-status" aria-label="Connection Status">
+        <div class="active-users-top">
+          <span class="active-users-dot" aria-hidden="true"></span>
+          <span id="activeUserCount" aria-live="polite">0</span> active
+        </div>
+        <div class="connection-info">
+          <div class="status-dot connecting" id="statusDot" aria-hidden="true"></div>
+          <span id="statusText" aria-live="polite">Connecting...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="messages" role="log" aria-live="polite" aria-label="Chat Messages">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/>
+      </svg>
+      <p>No messages yet. Be the first to say something!</p>
+    </div>
+  </div>
+
+  <div class="typing-indicator" id="typingIndicator" style="display: none;" aria-live="polite">
+    <span class="typing-text">Someone is typing...</span>
+  </div>
+
+  <div class="input-area" role="form" aria-label="Message Input">
+    <div class="reply-preview" id="replyPreview" style="display: none;" role="status">
+      <div class="reply-content">
+        <span class="reply-label">Replying to <strong id="replyToUser"></strong></span>
+        <span class="reply-message" id="replyToMessage"></span>
+      </div>
+      <button class="reply-cancel" onclick="cancelReply()" aria-label="Cancel Reply">✕</button>
+    </div>
+    <div class="input-wrapper">
+      <input id="messageInput" type="text" placeholder="Share your thoughts..." onkeypress="handleKeyPress(event)" oninput="handleTyping()" aria-label="Type your message" autocomplete="off" />
+      <button class="send-btn" onclick="sendMessage()" aria-label="Send Message">Send 💬</button>
+    </div>
+  </div>
+</div>
+
+<div class="celebration-overlay" id="celebrationOverlay"></div>
+
+<!-- Animal Wheel Modal -->
+<div class="wheel-modal" id="wheelModal" role="dialog" aria-modal="true" aria-labelledby="wheelModalTitle">
+  <div class="wheel-container">
+    <button class="wheel-close" onclick="closeAnimalWheel()" aria-label="Close Animal Wheel Modal">✕</button>
+    <h2 id="wheelModalTitle">🎡 Spin the Animal Wheel!</h2>
+    <p class="wheel-description">Get a random animal for 5 minutes!</p>
+    <div class="wheel-cooldown" id="wheelCooldown"></div>
+    
+    <div class="wheel-circle" id="wheelCircle">
+      <div class="wheel-slice" data-animal="🐔">🐔</div>
+      <div class="wheel-slice" data-animal="🦊">🦊</div>
+      <div class="wheel-slice" data-animal="🐵">🐵</div>
+      <div class="wheel-slice" data-animal="🐷">🐷</div>
+      <div class="wheel-slice" data-animal="🐸">🐸</div>
+      <div class="wheel-slice" data-animal="🐼">🐼</div>
+      <div class="wheel-slice" data-animal="🦁">🦁</div>
+      <div class="wheel-slice" data-animal="🐨">🐨</div>
+    </div>
+    
+    <div class="wheel-pointer" aria-hidden="true">▼</div>
+    
+    <button class="spin-btn" onclick="spinWheel()" id="spinBtn" aria-label="Spin the wheel">SPIN! 🎯</button>
+    <div class="wheel-result" id="wheelResult" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<button class="scroll-to-top" id="scrollToTop" onclick="scrollToFirstMessage()" aria-label="Scroll to top">
+  ↑
+</button>
+
+<script src="firebaseClient.js"></script>
+<script src="js/security.js"></script>
+<script src="js/chat.js"></script>
+
+<script>
+  // Register service worker for PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then((registration) => {
+          console.log('✅ Service Worker registered:', registration.scope);
+        })
+        .catch((error) => {
+          console.log('❌ Service Worker registration failed:', error);
+        });
+    });
+  }
+</script>
+
+</body>
+</html>
